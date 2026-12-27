@@ -302,6 +302,12 @@ describe("append(header, field)", () => {
         ]),
       ).toBe("Accept, Accept-Encoding, origin, accept-charset");
     });
+
+    it("should trim optional whitespace like a string field", () => {
+      expect(append("Accept", [" Origin ", "\tUser-Agent\t", ""])).toBe(
+        "Accept, Origin, User-Agent",
+      );
+    });
   });
 });
 
