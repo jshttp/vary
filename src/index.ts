@@ -27,7 +27,11 @@ export function append(
   let wildcard = values.includes("*");
   let result = header;
 
-  for (const name of fields) {
+  for (const fieldName of fields) {
+    // Array entries get the same optional-whitespace trimming as
+    // members of a string field, which `parse` already trims.
+    const name = fieldName.replace(/^[\t ]+|[\t ]+$/g, "");
+    if (!name) continue;
     if (INVALID_FIELD_NAME.test(name)) invalidFieldName(name);
 
     const lower = name.toLowerCase();
